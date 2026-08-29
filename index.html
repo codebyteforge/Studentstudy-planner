@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#5b5ce2" />
+    <title>StudyNest — Student Study Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#dashboard"><span class="brand-mark">✦</span><span>Study<span>Nest</span></span></a>
+        <nav class="nav" aria-label="Main navigation">
+          <button class="nav-item active" data-view="dashboard"><span>▦</span>Dashboard</button>
+          <button class="nav-item" data-view="tasks"><span>✓</span>My tasks</button>
+          <button class="nav-item" data-view="subjects"><span>◉</span>Subjects</button>
+          <button class="nav-item" data-view="exams"><span>▣</span>Exam timetable</button>
+          <button class="nav-item" data-view="notes"><span>▤</span>Notes</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <button class="theme-toggle" id="themeToggle"><span>☾</span><span id="themeText">Dark mode</span></button>
+          <div class="profile">
+  <div class="avatar" id="avatar">S</div>
+  <div>
+    <strong id="profileName">Student</strong>
+    <small>Learning in progress</small>
+  </div>
+</div>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar"><button class="mobile-menu" id="mobileMenu">☰</button><div><p class="eyebrow" id="today">MONDAY, 25 AUGUST</p><h1 id="pageTitle">Good morning, Student <span>✦</span></h1></div><button class="icon-button" id="quickAdd" aria-label="Add task">＋</button></header>
+
+        <section class="view active" id="dashboard">
+          <div class="hero-grid">
+            <article class="focus-card"><div><p class="overline">YOUR DAILY FOCUS</p><h2>Small steps,<br /><em>brilliant results.</em></h2><p id="focusMessage">You have 3 tasks to make today count.</p><button class="primary" data-action="go-tasks">View my tasks <span>→</span></button></div><div class="focus-illustration"><div class="sun"></div><div class="plant">✦</div><div class="book book-a"></div><div class="book book-b"></div></div></article>
+            <article class="streak-card"><p class="overline">CURRENT STREAK</p><div class="streak-number"><span id="streakCount">4</span><small>days</small></div><div class="dots"><i></i><i></i><i></i><i></i><i class="faded"></i><i class="faded"></i><i class="faded"></i></div><p>Keep your momentum going!</p></article>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-icon lavender">✓</div><div><p>Tasks completed</p><strong id="completedStat">0 <small>/ 0</small></strong></div><span class="trend positive" id="taskTrend">0%</span></article>
+            <article class="stat-card"><div class="stat-icon mint">◷</div><div><p>Study hours</p><strong id="hoursStat">0<small>h</small></strong></div><span class="trend">This week</span></article>
+          </div>
+          <div class="dashboard-lower">
+            <section class="panel upcoming"><div class="panel-heading"><div><p class="overline">UP NEXT</p><h3>Today’s plan</h3></div><button class="text-button" data-action="go-tasks">View all</button></div><div id="upcomingTasks" class="task-list"></div></section>
+            <section class="panel activity"><div class="panel-heading"><div><p class="overline">WEEKLY RHYTHM</p><h3>Study activity</h3></div><select id="chartSubject" aria-label="Choose chart subject"><option value="all">All subjects</option></select></div><div class="chart-wrap"><div class="chart-y"><span>4h</span><span>3h</span><span>2h</span><span>1h</span><span>0</span></div><div class="bar-chart" id="barChart"></div></div><div class="chart-x"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></section>
+          </div>
+        </section>
+
+        <section class="view" id="tasks"><div class="section-header"><div><p class="eyebrow">TASK MANAGEMENT</p><h2>Plan your study time</h2></div><button class="primary" id="addTask">＋ Add task</button></div><div class="filter-row" id="taskFilters"><button class="filter active" data-filter="all">All tasks</button><button class="filter" data-filter="today">Today</button><button class="filter" data-filter="upcoming">Upcoming</button><button class="filter" data-filter="done">Completed</button></div><div class="task-board" id="taskBoard"></div></section>
+        <section class="view" id="subjects"><div class="section-header"><div><p class="eyebrow">SUBJECT-WISE TASKS</p><h2>Your learning spaces</h2></div><button class="primary" id="addSubject">＋ Add subject</button></div><div class="subject-grid" id="subjectGrid"></div></section>
+        <section class="view" id="exams"><div class="section-header"><div><p class="eyebrow">EXAM TIMETABLE</p><h2>Keep important dates visible</h2></div><button class="primary" id="addExam">＋ Add exam</button></div><div class="timeline" id="examTimeline"></div></section>
+        <section class="view" id="notes"><div class="section-header"><div><p class="eyebrow">NOTES</p><h2>Capture what matters</h2></div><button class="primary" id="addNote">＋ New note</button></div><div class="notes-layout"><div class="notes-grid" id="notesGrid"></div><aside class="note-tips"><span>✦</span><h3>A thought saved is a thought kept.</h3><p>Use notes to collect formulas, useful links, or questions for your next revision session.</p></aside></div></section>
+      </main>
+    </div>
+
+    <dialog id="entryDialog"><form method="dialog" id="entryForm"><div class="dialog-heading"><div><p class="overline" id="dialogKicker">NEW ITEM</p><h3 id="dialogTitle">Add a task</h3></div><button class="close" value="cancel" aria-label="Close">×</button></div><div id="formFields"></div><div class="dialog-actions"><button value="cancel" class="secondary">Cancel</button><button class="primary" value="default" id="saveEntry">Save</button></div></form></dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
